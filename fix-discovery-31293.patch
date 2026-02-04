@@ -1,0 +1,33 @@
+From 9a5d0082acadbc03cbe3fc03b437de2d502310c8 Mon Sep 17 00:00:00 2001
+From: Your Name <your-email@example.com>
+Date: Tue, 3 Feb 2026 15:23:56 +0000
+Subject: [PATCH] Fix: Enable discovery when binding to 0.0.0.0
+
+---
+ src/init.cpp | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/src/init.cpp b/src/init.cpp
+index a44cdf8..06f255c 100644
+--- a/src/init.cpp
++++ b/src/init.cpp
+@@ -2110,8 +2110,15 @@ bool AppInitMain(NodeContext& node, interfaces::BlockAndHeaderTipInfo* tip_info)
+
+     // If the user did not specify -bind= or -whitebind= then we bind
+     // on any address - 0.0.0.0 (IPv4) and :: (IPv6).
+-    connOptions.bind_on_any = args.GetArgs("-bind").empty() && args.GetArgs("-whitebind").empty();
+-
++bool bind_any = args.GetArgs("-bind").empty() && args.GetArgs("-whitebind").empty();
++    for (const std::string& strBind : args.GetArgs("-bind")) {
++        std::string host = strBind.substr(0, strBind.find_last_of(':'));
++        if (host == "0.0.0.0" || host == "[::]" || strBind == "0.0.0.0" || strBind == "[::]") {
++            bind_any = true;
++            break;
++        }
++    }
++    connOptions.bind_on_any = bind_any;
+     // Emit a warning if a bad port is given to -port= but only if -bind and -whitebind are not
+     // given, because if they are, then -port= is ignored.
+     if (connOptions.bind_on_any && args.IsArgSet("-port")) {
+--
+2.43.0
