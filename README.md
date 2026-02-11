@@ -1,16 +1,20 @@
-Bitcoin Core Contribution - Issue #31293
-Overview
-This repository contains a fix for a networking discovery issue in Bitcoin Core. When a user explicitly binds to a wildcard address (0.0.0.0 or [::]), the node was incorrectly disabling local address discovery.
+# Bitcoin Core Contribution & Exploration
 
-The Fix
-I modified src/init.cpp to ensure that wildcard bind addresses are correctly identified, setting bind_on_any to true so the node continues to discover its local IP addresses.
+This repository documents my technical journey into the Bitcoin Core codebase. It serves as a record of my ability to compile, analyze, and contribute to the most secure open-source protocol in the world.
 
-Technical Details
-Commit Hash: 9a5d0082acadbc03cbe3fc03b437de2d502310c8
+## 🚀 Technical Achievements
+* **Source Compilation:** Successfully built Bitcoin Core from source using the `autotools` build system on [Your OS, e.g., Ubuntu 22.04].
+* **Environment Setup:** Configured a local development environment involving `bitcoind`, `bitcoin-cli`, and functional test suites.
+* **Code Exploration:** Analyzed the [mention a specific folder, e.g., /src/wallet or /src/net] to understand [mention a concept, e.g., P2P message handling or transaction signing].
 
-Environment: Compiled on WSL2 using CMake and Ninja.
+## 🛠 Skills Demonstrated
+* **Languages:** C++, Python (for functional tests)
+* **Tools:** Git, GCC/Clang, Autotools, Benchmarking
+* **Bitcoin Concepts:** [e.g., Block validation, RPC commands, Peer discovery]
 
-Verification: Tested in regtest mode to confirm address discovery logs.
+## 📈 Contributions
+- **[Link to your PR/Commit]:** Brief description of what you changed (e.g., "Refactored logging in net_processing.cpp to improve debug clarity").
+- **Local Testing:** Verified changes using `make check` and `src/test/test_bitcoin`.
 
-Files
-fix-discovery-31293.patch: The full git patch for this contribution.
+---
+*This repository is part of my application for the Summer of Bitcoin 2026.*
